@@ -9,6 +9,7 @@
 
 extern void vPortSVCHandler(void);
 extern void xPortPendSVHandler(void);
+extern void xPortSysTickHandler(void);
 #endif
 
 #if defined(USE_FREERTOS)
