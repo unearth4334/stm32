@@ -8,7 +8,7 @@ along with the per-step error.
 Signal chain:
     DP711 setpoint (0..+8 V)
         --> HV supply (ratio 1:-125, so +8 V -> -1000 V)
-            --> ADC monitor signal (default transfer: HV = -200 * ADC_V)
+            --> ADC monitor signal (default transfer: HV = -400 * ADC_V)
                 --> ADS7822 --> STM32 console "sample=<raw>"
 
 Sweep:
@@ -93,10 +93,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--hv-per-adc-volt",
         type=float,
-        default=-200.0,
+        default=-400.0,
         help=(
-            "Transfer from ADC voltage to HV in V/V. Default: -200, so "
-            "measured_hv = adc_voltage * (-200)."
+            "Transfer from ADC voltage to HV in V/V. Default: -400, so "
+            "measured_hv = adc_voltage * (-400)."
         ),
     )
 
