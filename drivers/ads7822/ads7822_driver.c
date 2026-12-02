@@ -9,20 +9,6 @@
 #define ADS7822_SPI_TRANSFER_BYTES 2U
 #define ADS7822_FULL_SCALE         4096.0f
 #define ADS7822_SPI_TIMEOUT_MS     10U
-#define ADS7822_TSUCS_DELAY_CYCLES 240U
-
-static void ads7822_cs_to_clock_delay(void)
-{
-    volatile uint32_t i;
-
-    /*
-     * Give DOUT time to leave Hi-Z and align to the documented
-     * null-bit + B11..B0 shift-out sequence after CS goes low.
-     */
-    for (i = 0U; i < ADS7822_TSUCS_DELAY_CYCLES; i++) {
-        __NOP();
-    }
-}
 
 static int ads7822_validate_device(const ads7822_t *dev)
 {
@@ -103,7 +89,6 @@ int ads7822_read_raw(ads7822_t *dev, uint16_t *sample)
     }
 
     platform_gpio_write(dev->cs_port, dev->cs_pin, 0U);
-    ads7822_cs_to_clock_delay();
 
     if (platform_spi_transceive(dev->spi,
                                 tx_buf,
@@ -118,11 +103,8 @@ int ads7822_read_raw(ads7822_t *dev, uint16_t *sample)
 
     frame = ((uint16_t)rx_buf[0] << 8) | (uint16_t)rx_buf[1];
 
-    /*
-     * On the current STM32F411 SPI capture, the ADS7822 conversion bits map
-     * to frame bits 12:1 for a 16-clock transfer after CS assertion.
-     */
-    *sample = (uint16_t)((frame >> 1) & 0x0FFFU);
+    /* The captured 16-bit frame presents the 12-bit sample in bits 11:0. */
+    *sample = (uint16_t)(frame & 0x0FFFU);
     return ADS7822_OK;
 }
 
