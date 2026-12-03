@@ -104,8 +104,12 @@ int ads7822_read_raw(ads7822_t *dev, uint16_t *sample)
 
     frame = ((uint16_t)rx_buf[0] << 8) | (uint16_t)rx_buf[1];
 
-    /* The captured 16-bit frame presents the 12-bit sample in bits 11:0. */
-    *sample = (uint16_t)(frame & 0x0FFFU);
+    /*
+     * Do not truncate to 12 bits: logic-analyzer capture across a full
+     * sweep showed the frame legitimately exceeds 0x0FFF and keeps rising
+     * monotonically, so masking caused wraparound, not a real signal fault.
+     */
+    *sample = frame;
     return ADS7822_OK;
 }
 
