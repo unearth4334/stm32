@@ -60,6 +60,7 @@ int ads7822_init(ads7822_t *dev,
 
 int ads7822_init_default(ads7822_t *dev)
 {
+    BOARD_ADS7822_LOAD_SW_GPIO_CLK_EN();
     platform_gpio_init_output(BOARD_ADS7822_LOAD_SW_PORT,
                               BOARD_ADS7822_LOAD_SW_PIN,
                               PLATFORM_GPIO_SPEED_LOW);
