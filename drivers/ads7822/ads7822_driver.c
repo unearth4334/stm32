@@ -7,6 +7,7 @@
 #include "platform/spi.h"
 
 #define ADS7822_SPI_TRANSFER_BYTES 2U
+/* Stale 12-bit assumption; raw now observed up to ~6871, needs recalibration. */
 #define ADS7822_FULL_SCALE         4096.0f
 #define ADS7822_SPI_TIMEOUT_MS     10U
 
